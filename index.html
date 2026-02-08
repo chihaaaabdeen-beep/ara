@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARA BURGER | Fresh. Juicy. Legendary.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ara-red': '#B30000',
+                        'ara-gold': '#FFC107',
+                        'ara-dark': '#121212',
+                        'ara-charcoal': '#1E1E1E',
+                        'ara-cream': '#FFF3E0',
+                        'ara-orange': '#FF4500'
+                    },
+                    fontFamily: {
+                        'display': ['Bebas Neue', 'sans-serif'],
+                        'body': ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                        'bounce-slow': 'bounce 3s infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-1000px 0' },
+                            '100%': { backgroundPosition: '1000px 0' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .text-stroke {
+            -webkit-text-stroke: 2px #B30000;
+            color: transparent;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #FFC107 0%, #FF4500 50%, #B30000 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .glass-effect {
+            background: rgba(30, 30, 30, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .burger-pattern {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255, 193, 7, 0.15) 1px, transparent 0);
+            background-size: 40px 40px;
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(179, 0, 0, 0.3);
+        }
+        .scroll-hidden::-webkit-scrollbar {
+            display: none;
+        }
+        .menu-card {
+            background: linear-gradient(145deg, #1E1E1E 0%, #2a2a2a 100%);
+            border: 1px solid rgba(255, 193, 7, 0.1);
+        }
+        .price-tag {
+            background: linear-gradient(135deg, #B30000 0%, #FF4500 100%);
+            clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+        }
+    </style>
+</head>
+<body class="bg-ara-dark text-white font-body overflow-x-hidden burger-pattern">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect border-b border-white/10 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-hamburger text-ara-gold text-3xl animate-bounce-slow"></i>
+                    <span class="font-display text-3xl tracking-wider text-white">ARA <span class="text-ara-red">BURGER</span></span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-gray-300 hover:text-ara-gold transition-colors font-semibold tracking-wide">HOME</a>
+                    <a href="#menu" class="text-gray-300 hover:text-ara-gold transition-colors font-semibold tracking-wide">MENU</a>
+                    <a href="#subscription" class="text-gray-300 hover:text-ara-gold transition-colors font-semibold tracking-wide">CLUB</a>
+                    <a href="#about" class="text-gray-300 hover:text-ara-gold transition-colors font-semibold tracking-wide">ABOUT</a>
+                    <button onclick="openCart()" class="relative bg-ara-red hover:bg-red-700 text-white px-6 py-2 rounded-full font-bold transition-all transform hover:scale-105">
+                        <i class="fas fa-shopping-bag mr-2"></i>ORDER
+                        <span id="cart-count" class="absolute -top-2 -right-2 bg-ara-gold text-ara-dark text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center hidden">0</span>
+                    </button>
+                </div>
+
+                <button class="md:hidden text-2xl text-ara-gold" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-effect border-t border-white/10">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#home" class="block px-3 py-2 text-gray-300 hover:text-ara-gold">HOME</a>
+                <a href="#menu" class="block px-3 py-2 text-gray-300 hover:text-ara-gold">MENU</a>
+                <a href="#subscription" class="block px-3 py-2 text-gray-300 hover:text-ara-gold">CLUB</a>
+                <a href="#about" class="block px-3 py-2 text-gray-300 hover:text-ara-gold">ABOUT</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-ara-red/20 rounded-full blur-3xl animate-pulse-slow"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-ara-gold/10 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 2s;"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 text-center md:text-left">
+                <div class="inline-block px-4 py-1 rounded-full border border-ara-gold/30 bg-ara-gold/10 text-ara-gold text-sm font-bold tracking-wider mb-4 animate-float">
+                    🔥 PREMIUM STREET BURGERS
+                </div>
+                <h1 class="font-display text-6xl md:text-8xl lg:text-9xl leading-none tracking-tight">
+                    <span class="block text-white">FRESH.</span>
+                    <span class="block gradient-text">JUICY.</span>
+                    <span class="block text-stroke">LEGENDARY.</span>
+                </h1>
+                <p class="text-xl text-gray-400 max-w-lg mx-auto md:mx-0 leading-relaxed">
+                    Taste the real burger experience with premium beef, crispy chicken, and our signature sauces. Order now and enjoy the flavor that everyone is talking about.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#menu" class="group relative px-8 py-4 bg-gradient-to-r from-ara-red to-ara-orange rounded-full font-bold text-lg overflow-hidden transition-all hover:scale-105 hover:shadow-2xl hover:shadow-ara-red/50">
+                        <span class="relative z-10 flex items-center justify-center">
+                            ORDER NOW <i class="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                        <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                    </a>
+                    <a href="https://www.instagram.com/ara1burger" target="_blank" class="px-8 py-4 border-2 border-ara-gold text-ara-gold rounded-full font-bold text-lg hover:bg-ara-gold hover:text-ara-dark transition-all flex items-center justify-center gap-2">
+                        <i class="fab fa-instagram"></i> FOLLOW US
+                    </a>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/10">
+                    <div>
+                        <div class="text-3xl font-display text-ara-gold">15K+</div>
+                        <div class="text-sm text-gray-500">Happy Customers</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-display text-ara-gold">50+</div>
+                        <div class="text-sm text-gray-500">Burger Varieties</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-display text-ara-gold">4.9</div>
+                        <div class="text-sm text-gray-500">Rating</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Image/Illustration -->
+            <div class="relative hidden md:block">
+                <div class="relative w-full aspect-square">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-ara-red/30 to-ara-gold/30 rounded-full blur-3xl animate-pulse-slow"></div>
+                    <div class="relative z-10 animate-float">
+                        <div class="w-full h-full rounded-3xl overflow-hidden border-4 border-ara-gold/20 shadow-2xl shadow-ara-red/20 bg-ara-charcoal flex items-center justify-center">
+                            <div class="text-center p-12">
+                                <i class="fas fa-hamburger text-9xl text-ara-gold mb-6 animate-bounce-slow"></i>
+                                <div class="text-6xl font-display text-white mb-2">ARA</div>
+                                <div class="text-4xl font-display text-ara-red">BURGER</div>
+                                <div class="mt-6 text-ara-gold text-xl">🔥 Premium Quality</div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Floating Elements -->
+                    <div class="absolute -top-4 -right-4 bg-ara-red text-white px-4 py-2 rounded-full font-bold animate-bounce shadow-lg">
+                        -20% OFF
+                    </div>
+                    <div class="absolute -bottom-4 -left-4 bg-ara-gold text-ara-dark px-4 py-2 rounded-full font-bold animate-pulse shadow-lg">
+                        NEW: SPICY CHICKEN
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-ara-gold text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Best Sellers Section -->
+    <section class="py-20 bg-ara-charcoal relative overflow-hidden">
+        <div class="absolute inset-0 opacity-5">
+            <div class="absolute inset-0" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,193,7,.1) 35px, rgba(255,193,7,.1) 70px);"></div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-5xl md:text-6xl text-white mb-4">MOST <span class="text-ara-red">POPULAR</span></h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Our customers' favorite burgers, made with premium ingredients and legendary flavor.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Best Seller 1 -->
+                <div class="menu-card rounded-3xl p-6 hover-lift group cursor-pointer" onclick="addToCart('Cheese Burger Double', 250)">
+                    <div class="relative overflow-hidden rounded-2xl mb-4 bg-gradient-to-br from-ara-dark to-ara-charcoal aspect-square flex items-center justify-center">
+                        <i class="fas fa-hamburger text-8xl text-ara-red group-hover:scale-110 transition-transform duration-500"></i>
+                        <div class="absolute top-4 right-4 bg-ara-gold text-ara-dark px-3 py-1 rounded-full text-sm font-bold">BEST SELLER</div>
+                    </div>
+                    <h3 class="font-display text-2xl text-white mb-2">CHEESE BURGER DOUBLE</h3>
+                    <p class="text-gray-400 text-sm mb-4">Double beef patties with melted cheese, fresh veggies, and special sauce.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-bold text-ara-gold">250<span class="text-lg text-gray-500">DA</span></span>
+                        <button class="w-12 h-12 rounded-full bg-ara-red hover:bg-red-600 flex items-center justify-center transition-colors">
+                            <i class="fas fa-plus text-white"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Best Seller 2 -->
+                <div class="menu-card rounded-3xl p-6 hover-lift group cursor-pointer" onclick="addToCart('Cheese Burger Mixte', 250)">
+                    <div class="relative overflow-hidden rounded-2xl mb-4 bg-gradient-to-br from-ara-dark to-ara-charcoal aspect-square flex items-center justify-center">
+                        <i class="fas fa-drumstick-bite text-8xl text-ara-orange group-hover:scale-110 transition-transform duration-500"></i>
+                        <div class="absolute top-4 right-4 bg-ara-red text-white px-3 py-1 rounded-full text-sm font-bold">HOT</div>
+                    </div>
+                    <h3 class="font-display text-2xl text-white mb-2">CHEESE BURGER MIXTE</h3>
+                    <p class="text-gray-400 text-sm mb-4">The perfect mix of beef and chicken with premium cheese blend.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-bold text-ara-gold">250<span class="text-lg text-gray-500">DA</span></span>
+                        <button class="w-12 h-12 rounded-full bg-ara-red hover:bg-red-600 flex items-center justify-center transition-colors">
+                            <i class="fas fa-plus text-white"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Best Seller 3 -->
+                <div class="menu-card rounded-3xl p-6 hover-lift group cursor-pointer" onclick="addToCart('Poulet Crispy', 120)">
+                    <div class="relative overflow-hidden rounded-2xl mb-4 bg-gradient-to-br from-ara-dark to-ara-charcoal aspect-square flex items-center justify-center">
+                        <i class="fas fa-crown text-8xl text-ara-gold group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <h3 class="font-display text-2xl text-white mb-2">POULET CRISPY</h3>
+                    <p class="text-gray-400 text-sm mb-4">Golden crispy chicken fillet with special spices and creamy mayo.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-bold text-ara-gold">120<span class="text-lg text-gray-500">DA</span></span>
+                        <button class="w-12 h-12 rounded-full bg-ara-red hover:bg-red-600 flex items-center justify-center transition-colors">
+                            <i class="fas fa-plus text-white"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Menu Section -->
+    <section id="menu" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-ara-gold font-bold tracking-widest text-sm uppercase">Our Menu</span>
+                <h2 class="font-display text-6xl md:text-7xl text-white mt-2 mb-6">BURGERS & <span class="text-ara-red">MORE</span></h2>
+                
+                <!-- Category Tabs -->
+                <div class="flex flex-wrap justify-center gap-4 mt-8">
+                    <button onclick="filterMenu('all')" class="menu-tab active px-6 py-2 rounded-full border border-ara-gold bg-ara-gold text-ara-dark font-bold transition-all" data-category="all">ALL</button>
+                    <button onclick="filterMenu('beef')" class="menu-tab px-6 py-2 rounded-full border border-ara-gold text-ara-gold hover:bg-ara-gold hover:text-ara-dark font-bold transition-all" data-category="beef">BEEF</button>
+                    <button onclick="filterMenu('chicken')" class="menu-tab px-6 py-2 rounded-full border border-ara-gold text-ara-gold hover:bg-ara-gold hover:text-ara-dark font-bold transition-all" data-category="chicken">CHICKEN</button>
+                    <button onclick="filterMenu('sides')" class="menu-tab px-6 py-2 rounded-full border border-ara-gold text-ara-gold hover:bg-ara-gold hover:text-ara-dark font-bold transition-all" data-category="sides">SIDES</button>
+                    <button onclick="filterMenu('drinks')" class="menu-tab px-6 py-2 rounded-full border border-ara-gold text-ara-gold hover:bg-ara-gold hover:text-ara-dark font-bold transition-all" data-category="drinks">DRINKS</button>
+                </div>
+            </div>
+
+            <!-- Menu Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="menu-grid">
+                
+                <!-- Beef Burgers -->
+                <div class="menu-item beef group relative bg-ara-charcoal rounded-2xl p-6 border border-white/5 hover:border-ara-red/50 transition-all hover:shadow-2xl hover:shadow-ara-red/10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-display text-2xl text-white group-hover:text-ara-gold transition-colors">CHEESE BURGER VIANDE</h3>
+                            <p class="text-gray-500 text-sm mt-1">Classic beef patty with melted cheese</p>
+                        </div>
+                        <span class="price-tag px-4 py-1 text-white font-bold text-xl">190DA</span>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="addToCart('Cheese Burger Viande', 190)" class="flex-1 bg-ara-red hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> ADD
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item beef group relative bg-ara-charcoal rounded-2xl p-6 border border-white/5 hover:border-ara-red/50 transition-all hover:shadow-2xl hover:shadow-ara-red/10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-display text-2xl text-white group-hover:text-ara-gold transition-colors">CHEESE BURGER DOUBLE</h3>
+                            <p class="text-gray-500 text-sm mt-1">Double beef patties, double cheese</p>
+                        </div>
+                        <span class="price-tag px-4 py-1 text-white font-bold text-xl">250DA</span>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="addToCart('Cheese Burger Double', 250)" class="flex-1 bg-ara-red hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> ADD
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item beef group relative bg-ara-charcoal rounded-2xl p-6 border border-white/5 hover:border-ara-red/50 transition-all hover:shadow-2xl hover:shadow-ara-red/10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-display text-2xl text-white group-hover:text-ara-gold transition-colors">CHEESE BURGER MIXTE</h3>
+                            <p class="text-gray-500 text-sm mt-1">Beef & chicken combo</p>
+                        </div>
+                        <span class="price-tag px-4 py-1 text-white font-bold text-xl">250DA</span>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="addToCart('Cheese Burger Mixte', 250)" class="flex-1 bg-ara-red hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> ADD
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chicken Burgers -->
+                <div class="menu-item chicken group relative bg-ara-charcoal rounded-2xl p-6 border border-white/5 hover:border-ara-red/50 transition-all hover:shadow-2xl hover:shadow-ara-red/10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-display text-2xl text-white group-hover:text-ara-gold transition-colors">CHEESE BURGER POULET</h3>
+                            <p class="text-gray-500 text-sm mt-1">Grilled chicken with cheese</p>
+                        </div>
+                        <span class="price-tag px-4 py-1 text-white font-bold text-xl">170DA</span>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="addToCart('Cheese Burger Poulet', 170)" class="flex-1 bg-ara-red hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> ADD
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item chicken group relative bg-ara-charcoal rounded-2xl p-6 border border-white/5 hover:border-ara-red/50 transition-all hover:shadow-2xl hover:shadow-ara-red/10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-display text-2xl text-white group-hover:text-ara-gold transition-colors">CHEESE BURGER POULET CRISPY</h3>
+                            <p class="text-gray-500 text-sm mt-1">Crispy chicken fillet burger</p>
+                        </div>
+                        <span class="price-tag px-4 py-1 text-white font-bold text-xl">180DA</span>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="addToCart('Cheese Burger Poulet Crispy', 180)" class="flex-1 bg-ara-red hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> ADD
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item chicken group relative bg-ara-charcoal rounded-2xl p-6 border border-white/5 hover:border-ara-red/50 transition-all hover:shadow-2xl hover:shadow-ara-red/10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-display text-2xl text-white group-hover:text-ara-gold transition-colors">CHEESE BURGER SUPRÊME POULET</h3>
+                            <p class="text-gray-500 text-sm mt-1">Premium chicken supreme</p>
+                        </div>
+                        <span class="price-tag px-4 py-1 text-white font-bold text-xl">180DA</span>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="addToCart('Cheese Burger Supreme Poulet', 180)" class="flex-1 bg-ara-red hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> ADD
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Chicken Pieces -->
+                <div class="menu-item chicken group relative bg-ara-charcoal rounded-2xl p-6 border border-white/5 hover:border-ara-red/50 transition-all hover:shadow-2xl hover:shadow-ara-red/10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-display text-2xl text-white group-hover:text-ara-gold transition-colors">POULET CRISPY</h3>
+                            <p class="text-gray-500 text-sm mt-1">1 piece - Golden crispy chicken</p>
+                        </div>
+                        <span class="price-tag px-4 py-1 text-white font-bold text-xl">120DA</span>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="addToCart('Poulet Crispy', 120)" class="flex-1 bg-ara-red hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> ADD
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item chicken group relative bg-ara-charcoal rounded-2xl p-6 border border-white/5 hover:border-ara-red/50 transition-all hover:shadow-2xl hover:shadow-ara-red/10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-display text-2xl text-white group-hover:text-ara-gold transition-colors">POULET SUPRÊME</h3>
+                            <p class="text-gray-500 text-sm mt-1">1 piece - Premium chicken supreme</p>
+                        </div>
+                        <span class="price-tag px-4 py-1 text-white font-bold text-xl">120DA</span>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="addToCart('Poulet Supreme', 120)" class="flex-1 bg-ara-red hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> ADD
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fries -->
+                <div class="menu-item sides group relative bg-ara-charcoal rounded-2xl p-6 border border-white/5 hover:border-ara-red/50 transition-all hover:shadow-2xl hover:shadow-ara-red/10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-display text-2xl text-white group-hover:text-ara-gold transition-colors">FRITE CAJUN</h3>
+                            <p class="text-gray-500 text-sm mt-1">Spicy Cajun seasoned fries</p>
+                        </div>
+                        <span class="price-tag px-4 py-1 text-white font-bold text-xl">120DA</span>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="addToCart('Frite Cajun', 120)" class="flex-1 bg-ara-red hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> ADD
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item sides group relative bg-ara-charcoal rounded-2xl p-6 border border-white/5 hover:border-ara-red/50 transition-all hover:shadow-2xl hover:shadow-ara-red/10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-display text-2xl text-white group-hover:text-ara-gold transition-colors">FRITE CLASSIQUE</h3>
+                            <p class="text-gray-500 text-sm mt-1">Classic golden fries</p>
+                        </div>
+                        <span class="price-tag px-4 py-1 text-white font-bold text-xl">100DA</span>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="addToCart('Frite Classique', 100)" class="flex-1 bg-ara-red hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> ADD
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Supplements -->
+                <div class="menu-item sides group relative bg-ara-charcoal rounded-2xl p-6 border border-white/5 hover:border-ara-red/50 transition-all hover:shadow-2xl hover:shadow-ara-red/10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-display text-2xl text-white group-hover:text-ara-gold transition-colors">CAMEMBERT</h3>
+                            <p class="text-gray-500 text-sm mt-1">Extra cheese slice</p>
+                        </div>
+                        <span class="price-tag px-4 py-1 text-white font-bold text-xl">60DA</span>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="addToCart('Camembert', 60)" class="flex-1 bg-ara-red hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> ADD
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item sides group relative bg-ara-charcoal rounded-2xl p-6 border border-white/5 hover:border-ara-red/50 transition-all hover:shadow-2xl hover:shadow-ara-red/10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-display text-2xl text-white group-hover:text-ara-gold transition-colors">KIRI</h3>
+                            <p class="text-gray-500 text-sm mt-1">Creamy cheese spread</p>
+                        </div>
+                        <span class="price-tag px-4 py-1 text-white font-bold text-xl">70DA</span>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="addToCart('Kiri', 70)" class="flex-1 bg-ara-red hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> ADD
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item sides group relative bg-ara-charcoal rounded-2xl p-6 border border-white/5 hover:border-ara-red/50 transition-all hover:shadow-2xl hover:shadow-ara-red/10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-display text-2xl text-white group-hover:text-ara-gold transition-colors">GRUYÈRE</h3>
+                            <p class="text-gray-500 text-sm mt-1">Premium Swiss cheese</p>
+                        </div>
+                        <span class="price-tag px-4 py-1 text-white font-bold text-xl">100DA</span>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="addToCart('Gruyere', 100)" class="flex-1 bg-ara-red hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> ADD
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Drinks -->
+                <div class="menu-item drinks group relative bg-ara-charcoal rounded-2xl p-6 border border-white/5 hover:border-ara-red/50 transition-all hover:shadow-2xl hover:shadow-ara-red/10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-display text-2xl text-white group-hover:text-ara-gold transition-colors">GAZEUSE CANETTE</h3>
+                            <p class="text-gray-500 text-sm mt-1">Soda can</p>
+                        </div>
+                        <span class="price-tag px-4 py-1 text-white font-bold text-xl">90DA</span>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="addToCart('Gazeuse Canette', 90)" class="flex-1 bg-ara-red hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> ADD
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item drinks group relative bg-ara-charcoal rounded-2xl p-6 border border-white/5 hover:border-ara-red/50 transition-all hover:shadow-2xl hover:shadow-ara-red/10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-display text-2xl text-white group-hover:text-ara-gold transition-colors">GAZEUSE BOUTEILLE</h3>
+                            <p class="text-gray-500 text-sm mt-1">Soda bottle</p>
+                        </div>
+                        <span class="price-tag px-4 py-1 text-white font-bold text-xl">70DA</span>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="addToCart('Gazeuse Bouteille', 70)" class="flex-1 bg-ara-red hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> ADD
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item drinks group relative bg-ara-charcoal rounded-2xl p-6 border border-white/5 hover:border-ara-red/50 transition-all hover:shadow-2xl hover:shadow-ara-red/10">
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <h3 class="font-display text-2xl text-white group-hover:text-ara-gold transition-colors">JUS BOUTEILLE</h3>
+                            <p class="text-gray-500 text-sm mt-1">Fresh juice bottle</p>
+                        </div>
+                        <span class="price-tag px-4 py-1 text-white font-bold text-xl">80DA</span>
+                    </div>
+                    <div class="flex gap-2 mt-4">
+                        <button onclick="addToCart('Jus Bouteille', 80)" class="flex-1 bg-ara-red hover:bg-red-700 text-white py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-plus"></i> ADD
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscription Section -->
+    <section id="subscription" class="py-24 bg-gradient-to-br from-ara-charcoal to-ara-dark relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-0 left-0 w-full h-full bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23B30000" fill-opacity="0.2"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')]"></div>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="glass-effect rounded-3xl p-8 md:p-12 border border-ara-gold/30 shadow-2xl shadow-ara-red/20">
+                <div class="text-center mb-12">
+                    <div class="inline-block px-4 py-1 rounded-full bg-ara-gold/20 text-ara-gold text-sm font-bold tracking-wider mb-4">EXCLUSIVE MEMBERSHIP</div>
+                    <h2 class="font-display text-5xl md:text-6xl text-white mb-4">JOIN THE <span class="text-ara-red">ARA CLUB</span></h2>
+                    <p class="text-gray-400 text-lg">Unlock exclusive benefits made for burger addicts.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-ara-gold text-xl"></i>
+                            <span class="text-gray-300">Special member-only discounts</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-ara-gold text-xl"></i>
+                            <span class="text-gray-300">Free fries on selected orders</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-ara-gold text-xl"></i>
+                            <span class="text-gray-300">Early access to new burgers</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-ara-gold text-xl"></i>
+                            <span class="text-gray-300">Surprise deals every week</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fas fa-check-circle text-ara-gold text-xl"></i>
+                            <span class="text-gray-300">Loyalty points for every purchase</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-ara-dark/50 rounded-2xl p-6 border border-white/10">
+                        <div class="text-center">
+                            <div class="text-gray-400 mb-2">Monthly Subscription</div>
+                            <div class="text-5xl font-display text-white mb-4">1500<span class="text-2xl text-ara-gold">DA</span><span class="text-lg text-gray-500">/month</span></div>
+                            <button class="w-full py-4 bg-gradient-to-r from-ara-gold to-ara-orange text-ara-dark font-bold rounded-xl hover:shadow-lg hover:scale-105 transition-all">
+                                SUBSCRIBE NOW
+                            </button>
+                            <p class="text-xs text-gray-500 mt-4">Cancel anytime. No hidden fees.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="py-20 bg-ara-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center p-6 rounded-2xl bg-ara-charcoal/50 border border-white/5 hover:border-ara-gold/30 transition-all group">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-ara-red/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fas fa-leaf text-ara-red text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-white mb-2">FRESH DAILY</h3>
+                    <p class="text-gray-500 text-sm">Ingredients sourced fresh every morning</p>
+                </div>
+                <div class="text-center p-6 rounded-2xl bg-ara-charcoal/50 border border-white/5 hover:border-ara-gold/30 transition-all group">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-ara-gold/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fas fa-fire text-ara-gold text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-white mb-2">BIG FLAVORS</h3>
+                    <p class="text-gray-500 text-sm">Bold seasoning and special sauces</p>
+                </div>
+                <div class="text-center p-6 rounded-2xl bg-ara-charcoal/50 border border-white/5 hover:border-ara-gold/30 transition-all group">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-ara-orange/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fas fa-shipping-fast text-ara-orange text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-white mb-2">FAST DELIVERY</h3>
+                    <p class="text-gray-500 text-sm">Hot and fresh to your door in 30 mins</p>
+                </div>
+                <div class="text-center p-6 rounded-2xl bg-ara-charcoal/50 border border-white/5 hover:border-ara-gold/30 transition-all group">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-green-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i class="fas fa-award text-green-500 text-2xl"></i>
+                    </div>
+                    <h3 class="font-display text-xl text-white mb-2">PREMIUM QUALITY</h3>
+                    <p class="text-gray-500 text-sm">High-grade beef and chicken only</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="py-20 bg-ara-charcoal relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="font-display text-5xl text-center text-white mb-16">WHAT PEOPLE <span class="text-ara-red">SAY</span></h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-ara-dark p-8 rounded-2xl border border-white/5 relative">
+                    <div class="flex text-ara-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-4">"The beef is insanely juicy. Best burger I've had in Algeria!"</p>
+                    <div class="font-bold text-white">- Ahmed K.</div>
+                </div>
+                <div class="bg-ara-dark p-8 rounded-2xl border border-white/5 relative">
+                    <div class="flex text-ara-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-4">"Best fries in town. The Cajun seasoning is addictive."</p>
+                    <div class="font-bold text-white">- Sarah M.</div>
+                </div>
+                <div class="bg-ara-dark p-8 rounded-2xl border border-white/5 relative">
+                    <div class="flex text-ara-gold mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-4">"Fast delivery and clean packaging. ARA Burger is my go-to!"</p>
+                    <div class="font-bold text-white">- Karim B.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-ara-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="font-display text-5xl text-white mb-6">OUR <span class="text-ara-red">STORY</span></h2>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                        ARA BURGER is more than just a burger spot — it's a full flavor experience built for real burger lovers. We serve premium smashed burgers, juicy grilled beef, crispy chicken, and handcrafted sauces made to deliver the perfect bite every time.
+                    </p>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-6">
+                        Every meal is prepared fresh, using high-quality ingredients, soft toasted buns, and bold flavors that satisfy your hunger instantly.
+                    </p>
+                    <div class="flex gap-4">
+                        <div class="text-center">
+                            <div class="text-3xl font-display text-ara-gold">2022</div>
+                            <div class="text-sm text-gray-500">Established</div>
+                        </div>
+                        <div class="w-px bg-white/10"></div>
+                        <div class="text-center">
+                            <div class="text-3xl font-display text-ara-gold">Algiers</div>
+                            <div class="text-sm text-gray-500">Location</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="aspect-square rounded-3xl bg-gradient-to-br from-ara-red to-ara-orange p-1">
+                        <div class="w-full h-full rounded-3xl bg-ara-charcoal flex items-center justify-center">
+                            <div class="text-center p-8">
+                                <i class="fas fa-hamburger text-9xl text-ara-gold mb-4 animate-float"></i>
+                                <div class="text-4xl font-display text-white">MADE WITH</div>
+                                <div class="text-4xl font-display text-ara-red">PASSION</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-ara-charcoal">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-display text-5xl text-white mb-8">GET IN <span class="text-ara-red">TOUCH</span></h2>
+            <p class="text-gray-400 text-lg mb-12">Need help with your order? Want to ask about ingredients or delivery? We're always here for you.</p>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <a href="https://wa.me/213XXXXXXXXX" target="_blank" class="group bg-green-600 hover:bg-green-700 p-8 rounded-2xl transition-all hover:scale-105">
+                    <i class="fab fa-whatsapp text-5xl text-white mb-4 group-hover:scale-110 transition-transform inline-block"></i>
+                    <h3 class="font-display text-2xl text-white mb-2">WHATSAPP</h3>
+                    <p class="text-green-100">Fast replies & order tracking</p>
+                </a>
+                <a href="https://www.instagram.com/ara1burger" target="_blank" class="group bg-gradient-to-br from-purple-600 via-pink-600 to-orange-500 p-8 rounded-2xl transition-all hover:scale-105">
+                    <i class="fab fa-instagram text-5xl text-white mb-4 group-hover:scale-110 transition-transform inline-block"></i>
+                    <h3 class="font-display text-2xl text-white mb-2">INSTAGRAM</h3>
+                    <p class="text-white/80">Follow for new burgers & deals</p>
+                </a>
+            </div>
+
+            <div class="glass-effect rounded-2xl p-8 border border-white/10">
+                <h3 class="font-display text-2xl text-white mb-4">OPENING HOURS</h3>
+                <div class="flex justify-center gap-8 text-gray-300">
+                    <div>
+                        <div class="font-bold text-ara-gold">Mon - Thu</div>
+                        <div>10:00 - 22:00</div>
+                    </div>
+                    <div>
+                        <div class="font-bold text-ara-gold">Fri - Sun</div>
+                        <div>10:00 - 23:00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-ara-dark border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-hamburger text-ara-gold text-2xl"></i>
+                        <span class="font-display text-2xl text-white">ARA <span class="text-ara-red">BURGER</span></span>
+                    </div>
+                    <p class="text-gray-500 text-sm">Fresh. Juicy. Legendary. Taste the real burger experience.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">QUICK LINKS</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-ara-gold transition-colors">Home</a></li>
+                        <li><a href="#menu" class="hover:text-ara-gold transition-colors">Menu</a></li>
+                        <li><a href="#subscription" class="hover:text-ara-gold transition-colors">Club</a></li>
+                        <li><a href="#about" class="hover:text-ara-gold transition-colors">About</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">CONTACT</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><i class="fab fa-instagram mr-2"></i> @ara1burger</li>
+                        <li><i class="fab fa-whatsapp mr-2"></i> WhatsApp Support</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> Algiers, Algeria</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">NEWSLETTER</h4>
+                    <div class="flex">
+                        <input type="email" placeholder="Your email" class="bg-ara-charcoal border border-white/10 rounded-l-lg px-4 py-2 text-white w-full focus:outline-none focus:border-ara-gold">
+                        <button class="bg-ara-red hover:bg-red-700 px-4 py-2 rounded-r-lg transition-colors">
+                            <i class="fas fa-paper-plane text-white"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2026 ARA BURGER – All Rights Reserved. Made with passion for burger lovers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/213XXXXXXXXX" target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 hover:bg-green-600 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all animate-bounce-slow">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-ara-charcoal border-l border-white/10 shadow-2xl transform transition-transform duration-300 translate-x-full" id="cart-panel">
+            <div class="p-6 h-full flex flex-col">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="font-display text-3xl text-white">YOUR <span class="text-ara-red">ORDER</span></h2>
+                    <button onclick="closeCart()" class="text-gray-400 hover:text-white text-2xl">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div id="cart-items" class="flex-1 overflow-y-auto space-y-4 mb-6">
+                    <div class="text-center text-gray-500 py-12">
+                        <i class="fas fa-shopping-basket text-4xl mb-4 opacity-50"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                </div>
+
+                <div class="border-t border-white/10 pt-4 space-y-4">
+                    <div class="flex justify-between text-xl font-bold text-white">
+                        <span>TOTAL</span>
+                        <span id="cart-total">0 DA</span>
+                    </div>
+                    <button onclick="checkout()" class="w-full py-4 bg-gradient-to-r from-ara-red to-ara-orange rounded-xl font-bold text-lg hover:shadow-lg hover:scale-105 transition-all">
+                        CHECKOUT
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+        
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            updateCart();
+            openCart();
+            
+            // Visual feedback
+            const btn = event.target.closest('button');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> ADDED';
+            btn.classList.add('bg-green-600');
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.classList.remove('bg-green-600');
+            }, 1000);
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+        function updateQuantity(index, change) {
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) {
+                removeFromCart(index);
+            } else {
+                updateCart();
+            }
+        }
+
+        function updateCart() {
+            const cartItems = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total');
+            
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            if (totalItems > 0) {
+                cartCount.textContent = totalItems;
+                cartCount.classList.remove('hidden');
+            } else {
+                cartCount.classList.add('hidden');
+            }
+            
+            cartTotal.textContent = totalPrice + ' DA';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center text-gray-500 py-12">
+                        <i class="fas fa-shopping-basket text-4xl mb-4 opacity-50"></i>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map((item, index) => `
+                    <div class="bg-ara-dark rounded-xl p-4 border border-white/5 flex justify-between items-center">
+                        <div>
+                            <h4 class="font-bold text-white">${item.name}</h4>
+                            <p class="text-ara-gold">${item.price} DA</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button onclick="updateQuantity(${index}, -1)" class="w-8 h-8 rounded-full bg-ara-charcoal hover:bg-ara-red flex items-center justify-center transition-colors">
+                                <i class="fas fa-minus text-xs"></i>
+                            </button>
+                            <span class="text-white font-bold w-4 text-center">${item.quantity}</span>
+                            <button onclick="updateQuantity(${index}, 1)" class="w-8 h-8 rounded-full bg-ara-charcoal hover:bg-ara-red flex items-center justify-center transition-colors">
+                                <i class="fas fa-plus text-xs"></i>
+                            </button>
+                            <button onclick="removeFromCart(${index})" class="ml-2 text-gray-500 hover:text-red-500 transition-colors">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function openCart() {
+            document.getElementById('cart-modal').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('cart-panel').classList.remove('translate-x-full');
+            }, 10);
+        }
+
+        function closeCart() {
+            document.getElementById('cart-panel').classList.add('translate-x-full');
+            setTimeout(() => {
+                document.getElementById('cart-modal').classList.add('hidden');
+            }, 300);
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const message = `New Order from ARA BURGER Website:%0A%0A${cart.map(item => `${item.name} x${item.quantity} = ${item.price * item.quantity}DA`).join('%0A')}%0A%0ATotal: ${total}DA`;
+            window.open(`https://wa.me/213XXXXXXXXX?text=${message}`, '_blank');
+        }
+
+        // Menu filtering
+        function filterMenu(category) {
+            const items = document.querySelectorAll('.menu-item');
+            const tabs = document.querySelectorAll('.menu-tab');
+            
+            tabs.forEach(tab => {
+                if (tab.dataset.category === category) {
+                    tab.classList.add('bg-ara-gold', 'text-ara-dark');
+                    tab.classList.remove('text-ara-gold');
+                } else {
+                    tab.classList.remove('bg-ara-gold', 'text-ara-dark');
+                    tab.classList.add('text-ara-gold');
+                }
+            });
+            
+            items.forEach(item => {
+                if (category === 'all' || item.classList.contains(category)) {
+                    item.style.display = 'block';
+                    setTimeout(() => {
+                        item.style.opacity = '1';
+                        item.style.transform = 'scale(1)';
+                    }, 10);
+                } else {
+                    item.style.opacity = '0';
+                    item.style.transform = 'scale(0.9)';
+                    setTimeout(() => {
+                        item.style.display = 'none';
+                    }, 300);
+                }
+            });
+        }
+
+        // Mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.replace('h-20', 'h-16');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.replace('h-16', 'h-20');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
